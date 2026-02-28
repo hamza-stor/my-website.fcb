@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر العطور الفاخرة</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+/* ===== MENU ===== */
+nav{
+    background:black;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    padding:15px 30px;
+    align-items:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+}
+
+.cart-btn{
+    cursor:pointer;
+}
+
+/* ===== PRODUCTS ===== */
+.products{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:250px;
+    margin:15px;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+
+.price{
+    color:green;
+    font-weight:bold;
+}
+
+button{
+    background:black;
+    color:white;
+    border:none;
+    padding:10px;
+    width:100%;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+/* ===== CART PANEL ===== */
+.cart-panel{
+    position:fixed;
+    right:-400px;
+    top:0;
+    width:350px;
+    height:100%;
+    background:white;
+    box-shadow:-5px 0 10px rgba(0,0,0,0.3);
+    padding:20px;
+    transition:0.3s;
+    overflow:auto;
+}
+
+.cart-panel.active{
+    right:0;
+}
+
+.cart-item{
+    border-bottom:1px solid #ddd;
+    padding:10px 0;
+}
+
+.total{
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* ===== WHATSAPP ===== */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:15px;
+    border-radius:50%;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div>
+<a href="#">الرئيسية</a>
+<a href="#">المنتجات</a>
+</div>
+
+<div class="cart-btn" onclick="toggleCart()">
+🛒 <span id="cart-count">0</span>
+</div>
+</nav>
+
+<h1 style="text-align:center;">🌸 متجر العطور الفاخرة 🌸</h1>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585386959984-a4155228d1b3">
+<h3>عطر رجالي فاخر</h3>
+<p class="price">350</p>
+<button onclick="addToCart('عطر رجالي فاخر',350)">أضف إلى السلة</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de">
+<h3>عطر نسائي مميز</h3>
+<p class="price">420</p>
+<button onclick="addToCart('عطر نسائي مميز',420)">أضف إلى السلة</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539">
+<h3>عطر كلاسيكي</h3>
+<p class="price">299</p>
+<button onclick="addToCart('عطر كلاسيكي',299)">أضف إلى السلة</button>
+</div>
+
+</div>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cart">
+<h2>سلة المشتريات</h2>
+<div id="cart-items"></div>
+<p class="total">المجموع: <span id="total">0</span> درهم</p>
+<button onclick="checkout()">إتمام الطلب عبر واتساب</button>
+</div>
+
+<a href="https://wa.me/212774271254" class="whatsapp" target="_blank">💬</a>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+    cart.push({name, price});
+    total += price;
+    document.getElementById("cart-count").innerText = cart.length;
+    renderCart();
+}
+
+function renderCart(){
+    let items = document.getElementById("cart-items");
+    items.innerHTML = "";
+    cart.forEach(item=>{
+        items.innerHTML += "<div class='cart-item'>" + item.name + " - " + item.price + " درهم</div>";
+    });
+    document.getElementById("total").innerText = total;
+}
+
+function toggleCart(){
+    document.getElementById("cart").classList.toggle("active");
+}
+
+function checkout(){
+    let message = "طلب جديد:%0A";
+    cart.forEach(item=>{
+        message += item.name + " - " + item.price + " درهم%0A";
+    });
+    message += "المجموع: " + total + " درهم";
+    window.open("https://wa.me/21274271254?text=" + message);
+}
+</script>
+
+</body>
+</html>
